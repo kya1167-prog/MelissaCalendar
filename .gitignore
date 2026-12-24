@@ -2,3 +2,5 @@
 *备份*.json
 melissa-diary-*.json
 node_modules/
+# 只保留在本机
+README.md
