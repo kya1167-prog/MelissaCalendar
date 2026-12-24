@@ -8,10 +8,19 @@ export class ConflictError extends Error {
   }
 }
 
+/** 去掉复制时常混进来的空格、换行和零宽字符；其他非英文字符直接指出。 */
+export function cleanToken(text) {
+  const token = String(text).replace(/[\s\u200B-\u200F\u2028-\u202E\u2060-\u2064\uFEFF]/g, '');
+  if (!/^[\x21-\x7E]+$/.test(token)) {
+    throw new Error('token 里有中文、全角或其他不该有的字符，请回 GitHub 重新复制');
+  }
+  return token;
+}
+
 export class GitHubClient {
   constructor({ owner, repo, token, fetchImpl = (...args) => fetch(...args) }) {
     this.base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
-    this.token = token;
+    this.token = cleanToken(token);
     this.fetch = fetchImpl;
   }
 

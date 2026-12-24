@@ -276,7 +276,9 @@ $('#reload-day').addEventListener('click', () => {
 
 // ---------- 解锁、设置、上锁 ----------
 
-const device = () => JSON.parse(localStorage.getItem(DEVICE_KEY) ?? 'null');
+// device.json（可选）随网页发布，内容是用密码加密的 token，让新设备只需输入密码
+let shared = null;
+const device = () => JSON.parse(localStorage.getItem(DEVICE_KEY) ?? 'null') ?? shared;
 const showLogin = () => show(device() ? 'unlock' : 'setup');
 
 function checkNewPassword(password, confirmation) {
@@ -311,7 +313,7 @@ $('#setup-form').addEventListener('submit', (event) => {
   busy(event.submitter, '设置中…', async () => {
     checkNewPassword(password, confirmation);
     const config = { owner: owner.trim(), repo: repo.trim() };
-    const client = new GitHubClient({ ...config, token: token.trim() });
+    const client = new GitHubClient({ ...config, token });
     await client.checkRepo();
 
     const existing = await client.getFile('key.json');
@@ -323,7 +325,7 @@ $('#setup-form').addEventListener('submit', (event) => {
       await client.putFile('key.json', JSON.stringify(vault.keyFile));
       dataKey = vault.dataKey;
     }
-    const sealedToken = await sealWithPassword(password, new TextEncoder().encode(token.trim()), 'token');
+    const sealedToken = await sealWithPassword(password, new TextEncoder().encode(client.token), 'token');
     localStorage.setItem(DEVICE_KEY, JSON.stringify({ ...config, sealedToken }));
     form.reset();
     await unlocked(client, dataKey);
@@ -355,7 +357,7 @@ $('#unlock-form').addEventListener('submit', (event) => {
 $('#reset-device').addEventListener('click', () => {
   if (!confirm('会清除这台设备上保存的 token，日记不受影响。继续吗？')) return;
   localStorage.removeItem(DEVICE_KEY);
-  showLogin();
+  show('setup');
 });
 
 for (const button of document.querySelectorAll('.view-only')) button.addEventListener('click', () => { status(''); renderMonth(); });
@@ -421,18 +423,27 @@ $('#password-form').addEventListener('submit', (event) => {
   });
 });
 
+function download(name, text) {
+  const link = element('a');
+  link.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+$('#share-device').addEventListener('click', () => {
+  $('#menu-dialog').close();
+  download('device.json', localStorage.getItem(DEVICE_KEY) ?? JSON.stringify(shared));
+});
+
 $('#export').addEventListener('click', () => {
   const { store } = state;
   $('#menu-dialog').close();
   busy(null, '导出中…', async () => {
-    const blob = new Blob([JSON.stringify(await store.exportAll(), null, 2)], { type: 'application/json' });
-    const link = element('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `melissa-diary-${todayKey}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    download(`melissa-diary-${todayKey}.json`, JSON.stringify(await store.exportAll(), null, 2));
   });
 });
 
 if (!globalThis.crypto?.subtle) status('这个网址不是安全连接 (https)，无法使用日记功能', true);
+shared = await fetch('device.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 showLogin();

@@ -107,6 +107,9 @@
       <label>再输入一次 <input name="confirm" type="password" required autocomplete="new-password"></label>
       <button type="submit" class="primary">更改</button>
     </form>
+    <h2>让其他设备只用密码</h2>
+    <p class="hint">生成 device.json，放进网页后，新设备只需输入密码。这个文件会公开，密码必须够长、难猜。改密码或换 token 后要重新生成。</p>
+    <button type="button" id="share-device">生成 device.json</button>
     <h2>备份</h2>
     <p class="hint">导出的文件没有加密，请妥善保管。</p>
     <button type="button" id="export">导出备份</button>

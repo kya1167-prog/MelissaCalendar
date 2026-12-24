@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 
 import { lunarInfo, publicHolidaysOn, schoolHolidayOn, monthCells, shiftMonth, pictureFor } from '../js/calendar.js';
 import { createVault, openVault, rewrapVault, encryptJson, decryptJson, WrongPasswordError } from '../js/crypto.js';
-import { GitHubClient, ConflictError } from '../js/github.js';
+import { GitHubClient, ConflictError, cleanToken } from '../js/github.js';
 import { DiaryStore } from '../js/diary.js';
 
 const { Solar } = createRequire(import.meta.url)('../vendor/lunar.js');
@@ -86,6 +86,12 @@ test('过期的 sha 视为冲突', async () => {
   const sha = await client.putFile('a', '1');
   await client.putFile('a', '2', sha);
   await assert.rejects(client.putFile('a', '3', sha), ConflictError);
+});
+
+test('token 里看不见的字符会被去掉', () => {
+  assert.equal(cleanToken(' github_pat_ab\u200bc\n12\u00a03\ufeff '), 'github_pat_abc123');
+  assert.throws(() => cleanToken('github_pat_中文'), /重新复制/);
+  assert.throws(() => cleanToken('   '), /重新复制/);
 });
 
 test('农历与节日', () => {
