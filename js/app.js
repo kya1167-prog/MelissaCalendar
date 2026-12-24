@@ -80,6 +80,22 @@ function listItem(className, text, src) {
   return li;
 }
 
+/** 某一天的完整记录，点一下可以修改 */
+function planCard(key, day) {
+  const [, m, d] = key.split('-').map(Number);
+  const card = element('button', 'plan-card');
+  card.type = 'button';
+  const weekday = '日一二三四五六'[new Date(`${key}T00:00:00Z`).getUTCDay()];
+  card.append(element('strong', '', `${m}月${d}日（星期${weekday}）`));
+  for (const e of day.events) {
+    card.append(element('span', '', [e.time, e.title, e.place && `📍${e.place}`].filter(Boolean).join('　')));
+    if (e.memo) card.append(element('span', 'hint', e.memo));
+  }
+  if (day.note) card.append(element('span', 'diary-text', `📝 ${day.note}`));
+  card.addEventListener('click', () => openDay(key));
+  return card;
+}
+
 async function holidaysFor(year) {
   if (!(year in state.holidays)) {
     const response = await fetch(`data/holidays-${year}.json`);
@@ -146,7 +162,11 @@ async function renderMonth() {
       if (publicList.length) cell.append(element('span', 'name', publicList[0].name));
       const art = [publicList[0]?.name, info.festival, info.jieQi].map((n) => n && pictureFor(n)).find(Boolean);
       if (art) cell.append(picture(art, 'art'));
-      if (days[key]) cell.append(element('span', 'dot'));
+      // 当天的行程全部列在格子里，格子会随内容变高
+      for (const e of days[key]?.events ?? []) {
+        cell.append(element('span', 'plan', `${e.time} ${e.title || e.place || e.memo}`.trim()));
+      }
+      if (days[key]?.note) cell.append(element('span', 'plan note', '📝日记'));
       cell.addEventListener('click', () => openDay(key));
 
       for (const h of publicList) list.push(listItem('red', `${d}日　${h.name}${h.tentative ? '（以官方公布为准）' : ''}`, pictureFor(h.name)));
@@ -160,6 +180,7 @@ async function renderMonth() {
       list.push(listItem('school-item', `学校假期：${h.name}（${range}）`, 'img/school.svg'));
     }
     $('#month-list').replaceChildren(...list);
+    $('#plan-list').replaceChildren(...Object.keys(days).sort().map((key) => planCard(key, days[key])));
   }
 }
 
@@ -300,7 +321,7 @@ function lock() {
   state.monthDays = {};
   renderToken++;
   fillForm(emptyDay());
-  $('#grid').replaceChildren();
+  for (const id of ['#grid', '#plan-list']) $(id).replaceChildren();
   for (const form of document.querySelectorAll('form')) form.reset();
   $('#menu-dialog').close();
   showLogin();
@@ -376,6 +397,7 @@ let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) hiddenAt = Date.now();
   else if (state.store && hiddenAt && Date.now() - hiddenAt > IDLE_MS) lock();
+  else if (state.store && !$('#screen-month').hidden) renderMonth();
 });
 
 window.addEventListener('beforeunload', (event) => {
