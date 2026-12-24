@@ -445,5 +445,6 @@ $('#export').addEventListener('click', () => {
 });
 
 if (!globalThis.crypto?.subtle) status('这个网址不是安全连接 (https)，无法使用日记功能', true);
+// 打开时只显示普通挂历，按“输入密码”才出现登入画面
 shared = await fetch('device.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-showLogin();
+renderMonth();

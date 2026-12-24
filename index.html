@@ -16,14 +16,13 @@
 <body>
   <!-- 首次设置 -->
   <section id="screen-setup" class="screen panel" hidden>
-    <h1>首次设置这台设备</h1>
+    <h1>设置</h1>
     <form id="setup-form">
       <label>GitHub 用户名 <input name="owner" required autocapitalize="off" autocorrect="off"></label>
-      <label>日记 repo 名称 <input name="repo" required value="MelissaCalendar-data" autocapitalize="off"></label>
+      <label>日记 repo 名称 <input name="repo" required autocapitalize="off"></label>
       <label>GitHub token <input name="token" type="password" required autocomplete="off"></label>
-      <label>密码（至少 10 个字符） <input name="password" type="password" required autocomplete="new-password"></label>
+      <label>密码 <input name="password" type="password" required autocomplete="new-password"></label>
       <label>再输入一次密码 <input name="confirm" type="password" required autocomplete="new-password"></label>
-      <p class="hint">忘记密码就无法找回日记。如果其他设备已经设过密码，这里请输入同一个。</p>
       <button type="submit" class="primary">完成设置</button>
       <button type="button" class="view-only">只看日历</button>
     </form>
