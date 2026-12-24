@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#c41e24">
+  <title>我们的挂历</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 首次设置 -->
+  <section id="screen-setup" class="screen panel" hidden>
+    <h1>首次设置这台设备</h1>
+    <form id="setup-form">
+      <label>GitHub 用户名 <input name="owner" required autocapitalize="off" autocorrect="off"></label>
+      <label>日记 repo 名称 <input name="repo" required value="MelissaCalendar-data" autocapitalize="off"></label>
+      <label>GitHub token <input name="token" type="password" required autocomplete="off"></label>
+      <label>密码（至少 10 个字符） <input name="password" type="password" required autocomplete="new-password"></label>
+      <label>再输入一次密码 <input name="confirm" type="password" required autocomplete="new-password"></label>
+      <p class="hint">忘记密码就无法找回日记。如果其他设备已经设过密码，这里请输入同一个。</p>
+      <button type="submit" class="primary">完成设置</button>
+      <button type="button" class="view-only">只看日历</button>
+    </form>
+  </section>
+
+  <!-- 解锁 -->
+  <section id="screen-unlock" class="screen panel" hidden>
+    <h1>我们的挂历</h1>
+    <form id="unlock-form">
+      <label>密码 <input name="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit" class="primary">打开</button>
+      <button type="button" class="view-only">只看日历</button>
+      <button type="button" id="reset-device" class="link">重新设置此设备</button>
+    </form>
+  </section>
+
+  <!-- 月历 -->
+  <section id="screen-month" class="screen" hidden>
+    <header class="month-head">
+      <button type="button" id="prev" aria-label="上个月">‹</button>
+      <div>
+        <h1 id="month-title"></h1>
+        <p id="month-sub"></p>
+      </div>
+      <button type="button" id="next" aria-label="下个月">›</button>
+    </header>
+    <div class="toolbar">
+      <button type="button" id="today">今天</button>
+      <select id="region" aria-label="地区">
+        <option value="sgr">雪兰莪</option>
+        <option value="kl">吉隆坡</option>
+      </select>
+      <button type="button" id="lock"></button>
+      <button type="button" id="menu">更多</button>
+    </div>
+    <p id="notice" class="hint" hidden></p>
+    <div class="weekdays">
+      <span class="sun">日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="sat">六</span>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p class="legend"><span class="swatch school"></span>学校假期 <span class="red">红字</span>公共假期 <span class="dot"></span>有记录</p>
+    <ul id="month-list" class="month-list"></ul>
+  </section>
+
+  <!-- 某一天 -->
+  <section id="screen-day" class="screen panel" hidden>
+    <button type="button" id="back" class="link">‹ 返回月历</button>
+    <img id="day-art" alt="" hidden>
+    <h1 id="day-title"></h1>
+    <p id="day-sub"></p>
+    <ul id="day-tags" class="tags"></ul>
+    <form id="day-form" hidden>
+      <h2>行程</h2>
+      <div id="events"></div>
+      <button type="button" id="add-event">＋ 添加行程</button>
+      <h2>日记</h2>
+      <textarea name="note" rows="8" placeholder="今天发生了什么…"></textarea>
+      <button type="submit" class="primary">保存</button>
+      <button type="button" id="reload-day">重新载入</button>
+      <button type="button" id="delete-day" class="link danger">删除这一天的记录</button>
+    </form>
+    <p id="day-locked" class="hint" hidden>输入密码后才能查看和记录日记。<button type="button" id="day-unlock">输入密码</button></p>
+  </section>
+
+  <template id="event-row">
+    <fieldset class="event">
+      <input type="time" data-field="time" aria-label="时间">
+      <input data-field="title" placeholder="事项" aria-label="事项">
+      <input data-field="place" placeholder="地点" aria-label="地点">
+      <input data-field="memo" placeholder="备注" aria-label="备注">
+      <button type="button" class="link danger remove">删除行程</button>
+    </fieldset>
+  </template>
+
+  <!-- 更多 -->
+  <dialog id="menu-dialog">
+    <form id="password-form">
+      <h2>更改密码</h2>
+      <label>旧密码 <input name="old" type="password" required autocomplete="current-password"></label>
+      <label>新密码（至少 10 个字符） <input name="password" type="password" required autocomplete="new-password"></label>
+      <label>再输入一次 <input name="confirm" type="password" required autocomplete="new-password"></label>
+      <button type="submit" class="primary">更改</button>
+    </form>
+    <h2>备份</h2>
+    <p class="hint">导出的文件没有加密，请妥善保管。</p>
+    <button type="button" id="export">导出备份</button>
+    <button type="button" id="close-menu">关闭</button>
+  </dialog>
+
+  <p id="status" role="status" hidden></p>
+
+  <script src="vendor/lunar.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

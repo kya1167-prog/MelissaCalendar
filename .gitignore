@@ -1,0 +1,4 @@
+# 导出的日记是明文，绝不能上传
+*备份*.json
+melissa-diary-*.json
+node_modules/

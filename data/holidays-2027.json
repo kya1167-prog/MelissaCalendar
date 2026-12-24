@@ -1,0 +1,43 @@
+{
+  "year": 2027,
+  "sources": [
+    "https://www.kabinet.gov.my/storage/2026/08/HKA_2027.pdf",
+    "https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf"
+  ],
+  "publicHolidays": [
+    { "date": "2027-01-01", "name": "元旦", "regions": ["sgr", "kl"] },
+    { "date": "2027-01-22", "name": "大宝森节", "regions": ["sgr", "kl"] },
+    { "date": "2027-02-01", "name": "联邦直辖区日", "regions": ["kl"] },
+    { "date": "2027-02-06", "name": "农历新年", "regions": ["sgr", "kl"] },
+    { "date": "2027-02-07", "name": "农历新年初二", "regions": ["sgr", "kl"] },
+    { "date": "2027-02-08", "name": "农历新年补假", "regions": ["sgr", "kl"] },
+    { "date": "2027-02-24", "name": "可兰经降世日", "regions": ["sgr", "kl"] },
+    { "date": "2027-03-10", "name": "开斋节", "regions": ["sgr", "kl"], "tentative": true },
+    { "date": "2027-03-11", "name": "开斋节次日", "regions": ["sgr", "kl"], "tentative": true },
+    { "date": "2027-05-01", "name": "劳动节", "regions": ["sgr", "kl"] },
+    { "date": "2027-05-17", "name": "哈芝节", "regions": ["sgr", "kl"], "tentative": true },
+    { "date": "2027-05-20", "name": "卫塞节", "regions": ["sgr", "kl"] },
+    { "date": "2027-06-06", "name": "回历元旦", "regions": ["sgr", "kl"] },
+    { "date": "2027-06-07", "name": "元首诞辰", "regions": ["sgr", "kl"] },
+    { "date": "2027-06-08", "name": "回历元旦补假", "regions": ["sgr", "kl"] },
+    { "date": "2027-08-15", "name": "先知诞辰", "regions": ["sgr", "kl"] },
+    { "date": "2027-08-16", "name": "先知诞辰补假", "regions": ["sgr", "kl"] },
+    { "date": "2027-08-31", "name": "国庆日", "regions": ["sgr", "kl"] },
+    { "date": "2027-09-16", "name": "马来西亚日", "regions": ["sgr", "kl"] },
+    { "date": "2027-10-28", "name": "屠妖节", "regions": ["sgr", "kl"], "tentative": true },
+    { "date": "2027-12-11", "name": "雪州苏丹诞辰", "regions": ["sgr"] },
+    { "date": "2027-12-25", "name": "圣诞节", "regions": ["sgr", "kl"] }
+  ],
+  "schoolHolidays": [
+    { "start": "2027-02-05", "end": "2027-02-05", "name": "新年特别假期" },
+    { "start": "2027-02-09", "end": "2027-02-12", "name": "新年特别假期" },
+    { "start": "2027-03-06", "end": "2027-03-14", "name": "第一学期假期" },
+    { "start": "2027-05-18", "end": "2027-05-19", "name": "哈芝节特别假期" },
+    { "start": "2027-05-21", "end": "2027-05-21", "name": "卫塞节特别假期" },
+    { "start": "2027-05-22", "end": "2027-06-06", "name": "年中假期" },
+    { "start": "2027-08-28", "end": "2027-09-05", "name": "第二学期假期" },
+    { "start": "2027-10-27", "end": "2027-10-27", "name": "屠妖节特别假期" },
+    { "start": "2027-10-29", "end": "2027-10-29", "name": "屠妖节特别假期" },
+    { "start": "2027-12-04", "end": "2027-12-31", "name": "年终假期" }
+  ]
+}

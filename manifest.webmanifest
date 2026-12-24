@@ -1,0 +1,9 @@
+{
+  "name": "我们的挂历",
+  "short_name": "挂历",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#c41e24",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
